@@ -3,6 +3,7 @@ import os
 import pathlib
 import tempfile
 import unittest
+from unittest import mock
 
 class RuntimeTests(unittest.TestCase):
     def test_instances_share_binary_but_keep_settings(self):
@@ -584,9 +585,8 @@ class RuntimeTests(unittest.TestCase):
             m.BASE = p/'base'; (m.BASE/'steamapps/downloading/730').mkdir(parents=True)
             (m.BASE/'steamapps/appmanifest_730.acf').write_text('"buildid" "1"')
             (m.BASE/'game.vpk').write_text('existing files are kept for Steam to verify')
-            os.environ['STEAMCMD'] = str(self.fake_steamcmd(p, 'denied'))
-            try: output = m.validate_installation()
-            finally: del os.environ['STEAMCMD']
+            with mock.patch.dict(os.environ, STEAMCMD=str(self.fake_steamcmd(p, 'denied'))):
+                output = m.validate_installation()
             self.assertIn("fully installed", output)
             self.assertEqual(len((p/'calls').read_text().splitlines()), 2)
             self.assertIn('"2"', (m.BASE/'steamapps/appmanifest_730.acf').read_text())
@@ -600,8 +600,7 @@ class RuntimeTests(unittest.TestCase):
             p = pathlib.Path(t)
             m.BASE = p/'base'; (m.BASE/'steamapps').mkdir(parents=True)
             (m.BASE/'steamapps/appmanifest_730.acf').write_text('"buildid" "1"')
-            os.environ['STEAMCMD'] = str(self.fake_steamcmd(p, 'offline'))
-            try:
+            with mock.patch.dict(os.environ, STEAMCMD=str(self.fake_steamcmd(p, 'offline'))):
                 with self.assertRaisesRegex(m.SteamCMDFailed, r"exit 8.*state is 0x6"):
                     m.validate_installation()
                 self.assertEqual(len((p/'calls').read_text().splitlines()), 2)
@@ -610,6 +609,5 @@ class RuntimeTests(unittest.TestCase):
                 self.assertTrue((m.BASE/'.appmanifest_730.acf.stale').exists())
                 with self.assertRaises(m.SteamCMDFailed): m.validate_installation()
                 self.assertEqual(len((p/'calls').read_text().splitlines()), 3)
-            finally: del os.environ['STEAMCMD']
 
 if __name__ == '__main__': unittest.main()
