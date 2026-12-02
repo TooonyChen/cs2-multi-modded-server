@@ -143,7 +143,7 @@ plugin_preflight
 
     def test_api_and_dependency_locations(self):
         api = json.loads((CSS/'api/CounterStrikeSharp.API.deps.json').read_text())
-        self.assertIn('CounterStrikeSharp.API/1.0.380-1', api['libraries'])
+        self.assertIn('CounterStrikeSharp.API/1.0.381', api['libraries'])
         self.assertEqual((CSS/'plugins/GameModeManager/GameModeManager.Shared.dll').read_bytes(),
                          (CSS/'shared/GameModeManager.Shared/GameModeManager.Shared.dll').read_bytes())
         for name in ('MenuManagerApi', 'ggmcAPI'):
@@ -222,11 +222,11 @@ plugin_preflight
         function = source[source.index('process_mod() {'):source.index('# ----------------------------------------------------------------------------- main')]
         # Exercise the real updater function, with network lookup deliberately fatal.
         shell = 'set -eu\nsource scripts/update/lib.sh\nlog() { printf "%s\\n" "$*"; }\nfetch_latest_release() { exit 91; }\nRES_UPTODATE=()\n' + function
-        shell += '\nprocess_mod CounterStrikeSharp https://github.com/roflmuffin/CounterStrikeSharp 1.0.380-1\n'
+        shell += '\nprocess_mod CounterStrikeSharp https://github.com/roflmuffin/CounterStrikeSharp 1.0.381\n'
         shell += '\nprocess_mod CS2-FixRandomSpawn https://github.com/qstage/CS2-FixRandomSpawn 1.2.0\n'
         result = subprocess.run(['bash','-c',shell],cwd=ROOT,capture_output=True,text=True)
         self.assertEqual(result.returncode,0,result.stderr)
-        self.assertIn('PIN CounterStrikeSharp 1.0.380-1',result.stdout)
+        self.assertIn('PIN CounterStrikeSharp 1.0.381',result.stdout)
         self.assertIn('PIN CS2-FixRandomSpawn 1.2.0',result.stdout)
 
 

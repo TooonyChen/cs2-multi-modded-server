@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-11-04",
+  "checked_on": "2026-12-02",
   "sources": [
     {
       "component": "GameModeManager",
@@ -35,11 +35,11 @@
     },
     {
       "component": "CounterStrikeSharp",
-      "source": "https://github.com/roflmuffin/CounterStrikeSharp/tree/b517fb2b7dd0a3658aab211ab6eae44dba4f76b1",
-      "commit": "b517fb2b7dd0a3658aab211ab6eae44dba4f76b1",
+      "source": "https://github.com/roflmuffin/CounterStrikeSharp/tree/832d3893ee67de8d7c0fcc1ce837779ccf77b626",
+      "commit": "832d3893ee67de8d7c0fcc1ce837779ccf77b626",
       "license": "GPL-3.0 with exception",
-      "source_archive": "third_party/sources/CounterStrikeSharp-b517fb2b7dd0a3658aab211ab6eae44dba4f76b1.tar.gz",
-      "source_sha256": "5cf5ce4684ccde4ab1bec1fcce21cf2659f856005f2e37988b1beaf6d269eb73",
+      "source_archive": "third_party/sources/CounterStrikeSharp-832d3893ee67de8d7c0fcc1ce837779ccf77b626.tar.gz",
+      "source_sha256": "e51fc534b833ecedf9d670ce4b20851d3b4ee97c7021cd02686ece78888ee5e5",
       "submodules": [
         " d7f8ebb059dcfb20d5800051cf1c6e702f688470 libraries/DynoHook (d7f8ebb)",
         " 51b10b19b6631434d3f9ad536a6fb140944a36d2 libraries/DynoHook/src/external/asmjit (51b10b1)",
@@ -49,7 +49,7 @@
         " 0dd16b0a98ae1da48563c9cc62f757a9e6bbe9b6 libraries/asmjit (0dd16b0)",
         " 3bcebd526fe16f0aa520e32597ff3dbfbf30b1e4 libraries/dyncall (heads/master)",
         " 7cb8819594f0d586454011ab691fab4edb625068 libraries/funchook (7cb8819)",
-        " d4a8b46676ded25b9d956287ec40ef3c9e12c14c libraries/hl2sdk-cs2 (d4a8b46)",
+        " 58bebeb6e4aa342159638a88f6e4c05bd493e246 libraries/hl2sdk-cs2 (58bebeb)",
         " 170058a2f0dbd58106b7c76bfe88a94672295356 libraries/metamod-source (170058a)",
         " ebd6e1064d64c89b19afca236656640a5ac6fde8 libraries/metamod-source/hl2sdk-manifests (ebd6e10)",
         " 285b4f853c0003023838140113e3ec066bd800c6 libraries/metamod-source/third_party/amtl (285b4f8)",
@@ -71,11 +71,11 @@
     },
     {
       "component": "MultiAddonManager",
-      "commit": "3e04eff3a3a656320d86bdde20394c28a23407b3",
-      "source": "https://github.com/Source2ZE/MultiAddonManager/tree/3e04eff3a3a656320d86bdde20394c28a23407b3",
+      "commit": "033de6ca70fd7b87b9fc80d2269d5f7fa672a95c",
+      "source": "https://github.com/Source2ZE/MultiAddonManager/tree/033de6ca70fd7b87b9fc80d2269d5f7fa672a95c",
       "license": "GPL-3.0",
-      "source_archive": "third_party/sources/MultiAddonManager-3e04eff3a3a656320d86bdde20394c28a23407b3.tar.gz",
-      "source_sha256": "ae52565858a1e6f64e82e1d0a4735c89a1b423ce73bdc4433dbb385b7bafdbe9"
+      "source_archive": "third_party/sources/MultiAddonManager-033de6ca70fd7b87b9fc80d2269d5f7fa672a95c.tar.gz",
+      "source_sha256": "ebac2748324a564fab59474623ed84e28ddbe18e56ee39bcacd8e9c0f24db50d"
     },
     {
       "component": "FixRandomSpawn",
@@ -84,6 +84,14 @@
       "license": "UNKNOWN: no license grant found in tagged source/README/project metadata",
       "source_archive": "third_party/sources/FixRandomSpawn-65fb0252a0d020f546b5ee8d34dfef9a31c769bf.tar.gz",
       "source_sha256": "3c0d4e7d82d8680d674a183bd30bafc6235ec3b5ecca1dccab0410e33204a913"
+    },
+    {
+      "component": "ServerListPlayersFix",
+      "source": "https://github.com/Source2ZE/ServerListPlayersFix/tree/70fb33c9ca949976c41d85860d87d6f416d78768",
+      "commit": "70fb33c9ca949976c41d85860d87d6f416d78768",
+      "license": "GPL-3.0",
+      "source_archive": "third_party/sources/ServerListPlayersFix-70fb33c9ca949976c41d85860d87d6f416d78768.tar.gz",
+      "source_sha256": "e0f3b04bca19344187ca870721f14da17815f7d7d1fbdf9dcee95841eb0007c7"
     }
   ],
   "packages": [
@@ -93,19 +101,34 @@
       "sha256": "b93a987870eb4bfeeca40d7c5db8100c2fb383830d4e58c3fc40126e75f623f1"
     },
     {
-      "name": "CSS Linux 1.0.380-1",
-      "url": "https://github.com/roflmuffin/CounterStrikeSharp/actions/runs/41547891527",
-      "sha256": "b22f41c13d44a7954afbd3e32ae266fcacd0f1f07f3ea56dcd6507c6a2b8c6b6"
+      "name": "CSS Linux 1.0.381",
+      "url": "https://github.com/roflmuffin/CounterStrikeSharp/releases/download/v1.0.381/counterstrikesharp-linux-1.0.381.zip",
+      "sha256": "87c13df341639f733790913ff788582c70cd9172ae5bcd03740db1844b4f131f"
     },
     {
-      "name": "CSS API 1.0.380-1",
-      "url": "https://github.com/roflmuffin/CounterStrikeSharp/actions/runs/41547891527",
-      "sha256": "c5b10502058dc0fcad89f0c9137bce000f22a4cda3b0e03427c6f9db73aaff3d"
+      "name": "CSS Windows 1.0.381",
+      "url": "https://github.com/roflmuffin/CounterStrikeSharp/releases/download/v1.0.381/counterstrikesharp-windows-1.0.381.zip",
+      "sha256": "7ca708482ba22ffb71084d160ef862dd9d95fa68b066836a2b7c495e76849e32"
     },
     {
-      "name": "CSS Windows 1.0.380-1",
-      "url": "https://github.com/roflmuffin/CounterStrikeSharp/actions/runs/41547891527",
-      "sha256": "e0c1fe02b7053241dc84e12f478e5f488b4c9cc8b49bac38d53ff1fd2ce318d5"
+      "name": "MultiAddonManager 1.7.5 steamrt3",
+      "url": "https://github.com/Source2ZE/MultiAddonManager/releases/download/v1.7.5/MultiAddonManager-v1.7.5-steamrt3.tar.gz",
+      "sha256": "e6e6ff6470153b4579f7d668871c3562184ef325d9934bdfb6566c34cae274b3"
+    },
+    {
+      "name": "MultiAddonManager 1.7.5 Windows",
+      "url": "https://github.com/Source2ZE/MultiAddonManager/releases/download/v1.7.5/MultiAddonManager-v1.7.5-windows.zip",
+      "sha256": "9bf94b8ce32fc13a9dcd062ac954518be9f59cf1abff78ebe0f1988c0c8a99e7"
+    },
+    {
+      "name": "ServerListPlayersFix 2.2 steamrt3",
+      "url": "https://github.com/Source2ZE/ServerListPlayersFix/releases/download/v2.2/ServerListPlayersFix-v2.2-steamrt3.tar.gz",
+      "sha256": "6d584fbeb9b17629d01c4a7bef44e390cc99e95de38b7c8e02261c1b806028aa"
+    },
+    {
+      "name": "ServerListPlayersFix 2.2 Windows",
+      "url": "https://github.com/Source2ZE/ServerListPlayersFix/releases/download/v2.2/ServerListPlayersFix-v2.2-windows.zip",
+      "sha256": "26039ea6134c0cceaa79705c1871f90655ab8acee5a4dae6fe823fc1d612635f"
     },
     {
       "name": "RetakesAllocator 2.4.3",
@@ -230,7 +253,7 @@
     "game/csgo/addons/counterstrikesharp/shared/ggmcAPI/ggmcAPI.deps.json": "d5392ed4c2005f44e183654ff81cab16fa08deeeca1903e3de945b6569bf9fa2",
     "game/csgo/addons/counterstrikesharp/api/Microsoft.Extensions.Options.ConfigurationExtensions.dll": "f5078a206f8d54d03e15b32cbae7bfb2d95348719b1f3cf4a9bea32ced1c8b7b",
     "game/csgo/addons/counterstrikesharp/api/Serilog.Extensions.Logging.dll": "07b0ab65addf01f7e03901ab9c022f9fbf34bc171795b3877c1becbc4c27ced6",
-    "game/csgo/addons/counterstrikesharp/api/CounterStrikeSharp.API.dll": "0cfb0ac5e9364f70aafacee4c970e3bce2b9f42dd55fc3b1359acd016b9949d3",
+    "game/csgo/addons/counterstrikesharp/api/CounterStrikeSharp.API.dll": "a4e1982d2e130cfdd81c1a9562c016d65b2ce87c71611a7ee3bbd578d1af038e",
     "game/csgo/addons/counterstrikesharp/api/Microsoft.Extensions.Configuration.dll": "94c3981084f713a51ad3d266145154d2468f59c4cd3e2bde82941bf84e97fb55",
     "game/csgo/addons/counterstrikesharp/api/System.Diagnostics.EventLog.dll": "06594f65ad71b2fe0d6bd98c1fbd46bdf0d4ebf2e426639a4267f5c29d48a75d",
     "game/csgo/addons/counterstrikesharp/api/Microsoft.Extensions.Logging.Abstractions.dll": "a76a735b63e6ef3b0bf41ff92423cbd16103b8952e8306140a9bd650346034dc",
@@ -244,7 +267,7 @@
     "game/csgo/addons/counterstrikesharp/api/Microsoft.Extensions.DependencyInjection.dll": "d646a5cca5e8116ae46b43715297083fa8a38db636eab60e66eeef350d74cd5d",
     "game/csgo/addons/counterstrikesharp/api/Microsoft.Extensions.Configuration.UserSecrets.dll": "945e7b53328d607df56d72d1bdb3723068596da8a1774987af595179ef210a48",
     "game/csgo/addons/counterstrikesharp/api/Microsoft.Extensions.Configuration.Json.dll": "4871ee840a3b7829e46496bbeb853576392af6f4433a6e7b9feac284e4eec83c",
-    "game/csgo/addons/counterstrikesharp/api/CounterStrikeSharp.API.deps.json": "3371931a6999b62253c6b9ce712e3b826b7a69c2e023d3094f9d2d3ed6a4515d",
+    "game/csgo/addons/counterstrikesharp/api/CounterStrikeSharp.API.deps.json": "67eadef863052a9a6404f7510c302316ec1604acb3cd6991f6538d98307e921e",
     "game/csgo/addons/counterstrikesharp/api/Microsoft.Extensions.FileProviders.Abstractions.dll": "7ee935aadd8afe2f731d655ef54479ed6206e6d2aa52bfd1889cdf170b0f9399",
     "game/csgo/addons/counterstrikesharp/api/Microsoft.Extensions.Configuration.Binder.dll": "0637a0ab2b5a77b000c0d96c46573dae8c04fa86ae1374b5a1f00855a712d6f9",
     "game/csgo/addons/counterstrikesharp/api/Microsoft.Extensions.Diagnostics.Abstractions.dll": "9702b8737009bb5f6c943cf7a3ba5c0991c7e4eb58a9e952d54835bb596fe563",
@@ -253,9 +276,9 @@
     "game/csgo/addons/counterstrikesharp/api/Microsoft.Extensions.Diagnostics.dll": "254ac42dffe70293034b42042ca6365d5fdf53315be333ca73d0a8441b8df9bf",
     "game/csgo/addons/counterstrikesharp/api/Microsoft.Extensions.Logging.Console.dll": "61756c721ed0381d01bcc1a94206e23ba75a98227a61815f9981bc81b6fa59f0",
     "game/csgo/addons/counterstrikesharp/api/Microsoft.Extensions.Logging.dll": "2c034725abd90afe30a1426e6477cb0693bc79170e1dfdb3cef7146e296a1f71",
-    "game/csgo/addons/counterstrikesharp/api/CounterStrikeSharp.API.xml": "775342f1cfde527a8a2f1c59605b4088bb64218307820c5b7e91f717e17ca10f",
+    "game/csgo/addons/counterstrikesharp/api/CounterStrikeSharp.API.xml": "f0cd10d413ca25dab0afd970e9288d2bf7258dc7cbe95faabf25d81a2ba43b70",
     "game/csgo/addons/counterstrikesharp/api/Microsoft.Extensions.Configuration.FileExtensions.dll": "53b08d23f5d10f747181efa67a8f7c6b0ccf8d066ba4762aaecb8fd400575362",
-    "game/csgo/addons/counterstrikesharp/api/CounterStrikeSharp.API.pdb": "09485bf81198e2deffe4b39fbd9f662f5a1193c1bd11db5779b7c0e03f2b3aed",
+    "game/csgo/addons/counterstrikesharp/api/CounterStrikeSharp.API.pdb": "6436320c5176e8a4c955104e65634ec27e41478b3f8590cde59c28ed382aad5e",
     "game/csgo/addons/counterstrikesharp/api/Microsoft.Extensions.FileSystemGlobbing.dll": "5efc5e88d19ca4cdb7f3347483591a5cd025d617843edf2b4edf5701102bb6bf",
     "game/csgo/addons/counterstrikesharp/api/Serilog.dll": "ba73b4bf7c8ef54303ad3ce540ac61855e0cd0d8396ad622059d43ccdea1c854",
     "game/csgo/addons/counterstrikesharp/api/Microsoft.Extensions.Options.dll": "58048d710cf2a88d3dea7c933d0b1408464d5aa4245ef736d3d47e6df6ba4db3",
@@ -274,8 +297,8 @@
     "game/csgo/addons/counterstrikesharp/api/Serilog.Sinks.Console.dll": "25bd0d047de0d818acab4de7d05eb2d36741a0ffd34995db64245c340109de22",
     "game/csgo/addons/counterstrikesharp/api/runtimes/win/lib/net10.0/System.Diagnostics.EventLog.dll": "3238054eca635f6b0b5be1dee8f8b59c703c4244f07eae8b8a2a94be7f1a47e5",
     "game/csgo/addons/counterstrikesharp/api/runtimes/win/lib/net10.0/System.Diagnostics.EventLog.Messages.dll": "b7b798826d1bbca2c8b05114874deadfc5b420778c8cc1ced1ea53f76b2b16e1",
-    "game/csgo/addons/counterstrikesharp/bin/linuxsteamrt64/counterstrikesharp.so": "cd5acd84e77ca29e918cde6ff6f8a9d5ec09dc66d42b4c6d3896d1d38f0fca71",
-    "game/csgo/addons/counterstrikesharp/bin/win64/counterstrikesharp.dll": "854e20ccda7417dfb46f6eba04fa98c3f12cf99c2a0e4e045667f64ed24adc2b",
+    "game/csgo/addons/counterstrikesharp/bin/linuxsteamrt64/counterstrikesharp.so": "0834ef4bf2f50c22b5bbe7501cc8c31d2e1893af7cc39c218f4942b6e8ee9a15",
+    "game/csgo/addons/counterstrikesharp/bin/win64/counterstrikesharp.dll": "dba4ff1ac77816873dff4a17c9f1c4fd35cf08c9df4104cd3e7c73208bc12bb8",
     "game/csgo/addons/counterstrikesharp/plugins/disabled/RetakesAllocator/Microsoft.Extensions.Options.ConfigurationExtensions.dll": "b9ea7bb70bfecf5c649f2559300fce232729257cfdb4221dc96f1ea778227353",
     "game/csgo/addons/counterstrikesharp/plugins/disabled/RetakesAllocator/Microsoft.EntityFrameworkCore.Relational.dll": "ab3e526ebad1498d689abea0d6dd4e84b7b6738dd14a7628d40847a128b0c022",
     "game/csgo/addons/counterstrikesharp/plugins/disabled/RetakesAllocator/RetakesPluginShared.dll": "b99d6b422cd6aa85317966565e420111ef050449872b592218129d38db1c53a3",
@@ -341,14 +364,22 @@
     "game/csgo/addons/counterstrikesharp/plugins/disabled/RetakesAllocator/runtimes/linux-x64/native/libe_sqlite3.so": "f695714aa2de111ae31a2209b10b55819b30b5fac7a957c7358f7917f3f30b65",
     "game/csgo/addons/metamod/multiaddonmanager.vdf": "445f1e0a0211aa08fbea8fb83204f290f94df38f77b4194f7559a322d692cdd4",
     "game/csgo/addons/metamod/bin/linuxsteamrt64/metamod.2.cs2.so": "919db0dbfcaa2800d248699ba77925a87943ba852b3a319d41f59b396325b85e",
-    "game/csgo/addons/multiaddonmanager/bin/multiaddonmanager.so": "3db116901b0ff215bde10dadbab1b191ab684b7d11ae1d978a294066a1eba954",
+    "game/csgo/addons/multiaddonmanager/bin/multiaddonmanager.so": "a2b99b32ab3a0008128d25d682f11aef8c971701d2df73398534378a11e3ffee",
     "game/csgo/addons/counterstrikesharp/gamedata/RetakesAllocator.json": "6fa48c8e9e052aa85128bef0eb27855045e59d417fdf1c1f841ee49550ec255d",
-    "game/csgo/addons/counterstrikesharp/gamedata/gamedata.json": "62bd8c4fba251b5fc95834d01e6c1d92bac9e6f79a6899f6421be6e82170f562",
+    "game/csgo/addons/counterstrikesharp/gamedata/gamedata.json": "6fb5586e3cf39d1b4945fe0a020e698f1e74a887264759e423ffe7cb3ea336f9",
     "game/csgo/addons/counterstrikesharp/plugins/disabled/FixRandomSpawn/FixRandomSpawn.deps.json": "00d8f8ee6013d70356017aaa9105ef62b3b1165e399e9564022b39f7a596b9a1",
     "game/csgo/addons/counterstrikesharp/plugins/disabled/FixRandomSpawn/FixRandomSpawn.dll": "6c03d8ebe8ae8bc2c4308ff7dcd07811b1eec51969293c64c5d0c8f16e9f729f",
     "game/csgo/addons/counterstrikesharp/plugins/disabled/FixRandomSpawn/FixRandomSpawn.pdb": "cc6f7cc40787b91949dad0dfd96278d95fd7e35864aef8d5e7f501cc8e615523",
     "game/csgo/addons/counterstrikesharp/plugins/disabled/FixRandomSpawn/lang/en.json": "a0703416b7439e6e738f159a72c7d10845707d2b38655381f85e3e34bf91c4fa",
     "game/csgo/addons/counterstrikesharp/plugins/disabled/FixRandomSpawn/lang/ru.json": "824a8eea08cadbdf50d7657d45099c70b4b8bfb8e49bb077cab39c60bbb71fe6",
-    "game/csgo/addons/counterstrikesharp/gamedata/FixRandomSpawn.json": "78a696a42a2f8b456f50bfcbc72b5d30ac4b1849d015b667ae37ca45577f5911"
+    "game/csgo/addons/counterstrikesharp/gamedata/FixRandomSpawn.json": "78a696a42a2f8b456f50bfcbc72b5d30ac4b1849d015b667ae37ca45577f5911",
+    "game/csgo/addons/windows/addons/counterstrikesharp/api/CounterStrikeSharp.API.deps.json": "67eadef863052a9a6404f7510c302316ec1604acb3cd6991f6538d98307e921e",
+    "game/csgo/addons/windows/addons/counterstrikesharp/api/CounterStrikeSharp.API.dll": "a4e1982d2e130cfdd81c1a9562c016d65b2ce87c71611a7ee3bbd578d1af038e",
+    "game/csgo/addons/windows/addons/counterstrikesharp/api/CounterStrikeSharp.API.pdb": "6436320c5176e8a4c955104e65634ec27e41478b3f8590cde59c28ed382aad5e",
+    "game/csgo/addons/windows/addons/counterstrikesharp/api/CounterStrikeSharp.API.xml": "f0cd10d413ca25dab0afd970e9288d2bf7258dc7cbe95faabf25d81a2ba43b70",
+    "game/csgo/addons/windows/addons/counterstrikesharp/bin/win64/counterstrikesharp.dll": "dba4ff1ac77816873dff4a17c9f1c4fd35cf08c9df4104cd3e7c73208bc12bb8",
+    "game/csgo/addons/multiaddonmanager/bin/multiaddonmanager.dll": "91466b071e77a574fe6189265f721c63d5aadcbc177ea7b9ed9bcecc55ea07f6",
+    "game/csgo/addons/serverlistplayersfix_mm/bin/linuxsteamrt64/serverlistplayersfix_mm.so": "ed261161260641dfd4ad507ce4d97581906d332d03be8cae1c73e6cf7096b30c",
+    "game/csgo/addons/serverlistplayersfix_mm/bin/win64/serverlistplayersfix_mm.dll": "210703b83c21d5053cd47b5ee085c775c9e8324a0dedf8a41f898de9732bdabd"
   }
 }

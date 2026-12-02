@@ -8,13 +8,25 @@ Release v0.1.2 carries independently reviewed transferable fixes from a separate
 | --- | --- | --- |
 | GameModeManager | Upgrade 1.0.62 → official 2.0.0, released 2026-11-01 | Official ZIP SHA-256 `b93a987870eb4bfeeca40d7c5db8100c2fb383830d4e58c3fc40126e75f623f1`; latest official release checked 2026-11-04. No experimental movement patch. |
 | Menu stack | Install the complete GMM ZIP stack | MenuManagerCore/MenuManagerApi 1.3.01, GG1MapChooser/ggmcAPI 1.8.1, PMM_GG1MapChooser 0.1.0. Menu core/API binaries match the official PanoramaMenuManager 1.3.01 release byte-for-byte. Both copies of GameModeManager.Shared.dll match. The old active WASDMenuAPI moves to `plugins/disabled/`; its shared files remain available for unrelated plugins. |
-| CSS | Upgrade 1.0.379 → official CI 1.0.380-1 | Successful run [41547891527](https://github.com/roflmuffin/CounterStrikeSharp/actions/runs/41547891527), commit `b517fb2b7dd0a3658aab211ab6eae44dba4f76b1`. Linux native, Windows native and managed API from that same run. Existing .NET 10 runtime retained. Stable latest is still 1.0.379; prevent automatic downgrade. |
+| CSS | Upgrade 1.0.380-1 → official release 1.0.381 | Release [v1.0.381](https://github.com/roflmuffin/CounterStrikeSharp/releases/tag/v1.0.381), commit `832d3893ee67de8d7c0fcc1ce837779ccf77b626`; Linux ZIP SHA-256 `87c13df341639f733790913ff788582c70cd9172ae5bcd03740db1844b4f131f`, Windows ZIP `7ca708482ba22ffb71084d160ef862dd9d95fa68b066836a2b7c495e76849e32`. Only the managed API (`CounterStrikeSharp.API.*`, identical in both ZIPs), native binaries and `gamedata.json` change; the other API dependencies match 1.0.380-1 byte-for-byte. Existing .NET 10 runtime retained. See [the 2026-11-23 CS2 update](#2026-11-23-cs2-update). |
 | Metamod | Retain 2.0.0-git1483 | Existing Linux CS2 native binary matches the official archive, SHA-256 `0fdcccaa369937ed7f521c78462314b5266f39c1d65a84e4c2d3847324cd7776`. Interface 18 is required; GitHub's generic latest currently selects 1.12. |
-| MultiAddonManager | Retain 1.7.3 steamrt3; enable official autoload VDF | Existing Linux native binary matches the official archive, SHA-256 `437cbaf5537a47c5bfd341a42749271b4d659bc42c0405a785d2a5d86cda4e58`. Preserve existing Workshop `3461824328`, append menu addon `3831211166`. |
+| MultiAddonManager | Upgrade 1.7.3 → official 1.7.5; keep the official autoload VDF | steamrt3 archive SHA-256 `e6e6ff6470153b4579f7d668871c3562184ef325d9934bdfb6566c34cae274b3`, Windows ZIP `9bf94b8ce32fc13a9dcd062ac954518be9f59cf1abff78ebe0f1988c0c8a99e7`, source commit `033de6ca70fd7b87b9fc80d2269d5f7fa672a95c`. Only the native binaries change. The bundled cfg is kept: it preserves Workshop `3461824328` and menu addon `3831211166` plus the client cache and disconnect-message settings. 1.7.5 adds `mm_addon_connection_timeout` (plugin default 30 s), which this cfg does not set. |
 | RetakesAllocator | Upgrade 2.4.2 → official CI 2.4.3 | Successful run [32672528898](https://github.com/yonilerner/cs2-retakes-allocator/actions/runs/32672528898), commit `b4f225af75511aa8d86126fb3fced2f53f592c49`; stays disabled until a mode loads it. |
 | Allocator gamedata/fallback | Install pinned signatures in both lookup locations | Source commit `95fad69a89000364ca467add3e78e61e6953d7ff`; full JSON in `plugins/disabled/RetakesAllocator/gamedata/RetakesAllocator_gamedata.json`, legacy global JSON retains GiveNamedItem2. Defaults set `EnableCanAcquireHook=false`, `CapabilityWeaponPaints=false`; standard weapon allocation remains, allocator-specific weapon paints integration is omitted. `AutoUpdateSignatures=false` keeps these reviewed signatures pinned. |
 | MatchZy / InventorySimulator | Retain 0.9.2 / 3.7.2 | Public bundle already meets the validated versions. |
-| ServerListPlayersFix | Retain public 2.1 | The private server's old 1.0.8 interface-18 rejection does not justify downgrading the newer public artifact. Public native compatibility still needs engine acceptance. |
+| ServerListPlayersFix | Upgrade 2.1 → official 2.2 | steamrt3 archive SHA-256 `6d584fbeb9b17629d01c4a7bef44e390cc99e95de38b7c8e02261c1b806028aa`, Windows ZIP `26039ea6134c0cceaa79705c1871f90655ab8acee5a4dae6fe823fc1d612635f`, source commit `70fb33c9ca949976c41d85860d87d6f416d78768`. Only the native binaries change; the bundled VDF differs from upstream only by a trailing newline and is kept. GPLv3 license and source are now included. |
+
+## 2026-11-23 CS2 update
+
+CS2 1.42.0.1 (Steam build 27045800 on the production fleet) inserted a virtual method into `ISource2Server`. Native plugins built against the previous SDK hook the wrong slots. On that build, with the 1.0.380-1/1.7.3/2.1 bundle, all three production servers segfaulted in `libtier0.so` right after `CSource2Server::ApplyGameSettings`; MultiAddonManager 1.7.3 also logged `Failed to lookup the signature for ReplyConnection`.
+
+Isolation on the production base (one-off containers with scratch instance directories, no public ports):
+
+- Without Metamod in `gameinfo.gi`, stock CS2 logged on to Steam, enabled VAC and opened its UDP socket.
+- Only CSS 1.0.381 (API, native, gamedata) overlaid: no segfault, but MultiAddonManager 1.7.3 still failed to load.
+- CSS 1.0.381 + MultiAddonManager 1.7.5 + ServerListPlayersFix 2.2, Metamod 2.0.0-git1483 unchanged: `[META] Loaded 3 plugins`, both Workshop addons downloaded, all CSS plugins loaded, Steam/VAC, engine UDP socket and an A2S reply.
+
+The production fleet then ran these exact Linux binaries for three instances with no segfaults, Steam/VAC logon, engine UDP sockets and A2S replies. This is server-side evidence; client joining, menus and gameplay still need a human check. Metamod is unchanged; upstream publishes newer 2.0 dev builds, which were not needed here.
 
 ## Cache map pools and normal spawns
 
@@ -58,7 +70,7 @@ The public CSS `configs/admins.json` is empty (`{}`); inherited upstream adminis
 
 ## Provenance and licenses
 
-[The machine-readable manifest](bundled-baseline.json) records package SHA-256 values, exact source revisions and hashes of staged binaries. [third_party](../third_party/README.md) contains licenses and corresponding source archives beside the distributed bundle. GMM, GG1 and Gameloop.Vdf are MIT; PanoramaMenuManager/MenuManagerApi, PMM bridge and allocator are GPLv3; CSS is GPLv3 with its upstream linking exception. These are separate components, not relicensed under the fleet's LGPL. Existing Metamod and MultiAddonManager are unchanged.
+[The machine-readable manifest](bundled-baseline.json) records package SHA-256 values, exact source revisions and hashes of staged binaries. [third_party](../third_party/README.md) contains licenses and corresponding source archives beside the distributed bundle. GMM, GG1 and Gameloop.Vdf are MIT; PanoramaMenuManager/MenuManagerApi, PMM bridge and allocator are GPLv3; CSS is GPLv3 with its upstream linking exception. These are separate components, not relicensed under the fleet's LGPL. ServerListPlayersFix is GPLv3. Metamod is unchanged.
 
 `scripts/update/pins.json` prevents the generic resource updater from replacing this reviewed stack or downgrading a CI pin. A maintainer must review source, API/ABI compatibility, license, package paths, digests and the entire dependency stack before removing/replacing a pin. It does not discover or auto-install arbitrary latest CI builds. The fleet sidecar remains responsible for stop/lock/overlay orchestration; the obsolete single-host scheduler is not activated or imported.
 
