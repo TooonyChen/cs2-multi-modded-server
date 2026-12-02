@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.1.5 — 2026-12-02
 
 - The updater recovers when Steam refuses the installed build's depot manifests (`Access Denied`, `Failed downloading N manifests`). That happens after the updater container is recreated, because its depot cache is not on the game volume. It moves `appmanifest_730.acf` aside and retries once as a fresh validation of the existing files. SteamCMD failures now log the exit code and SteamCMD's last lines. This left a production fleet stopped for three weeks.
 - Upgrade CounterStrikeSharp 1.0.380-1 → 1.0.381, MultiAddonManager 1.7.3 → 1.7.5 and ServerListPlayersFix 2.1 → 2.2 for the 2026-11-23 CS2 update. On build 27045800 the old natives segfault after `ApplyGameSettings` and MultiAddonManager 1.7.3 fails signature lookup. Metamod is unchanged. Linux and Windows binaries come from official release archives; package digests, source commits and GPL source archives are in the baseline manifest, and ServerListPlayersFix now ships its license and source. See [the update notes](docs/BUNDLED-FIXES.md#2026-11-23-cs2-update).

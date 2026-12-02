@@ -1,5 +1,9 @@
 # Validation evidence
 
+## v0.1.5 stale app manifest recovery and the 2026-11-23 CS2 update
+
+Tag CI runs the runtime tests, including two new SteamCMD fixtures: an installed manifest Steam refuses is moved aside and retried once as a fresh validation that keeps existing files, and an unrelated failure surfaces SteamCMD's verdict without looping. The bundle tests hash all upgraded payloads and source archives against the baseline manifest. Production evidence, recorded before this release: the manual equivalent of the recovery restored a fleet stopped for three weeks by `Access Denied` on its installed manifests, and these exact Linux plugin binaries ran on three instances on build 27045800 with Steam/VAC logon, engine UDP sockets and A2S replies, where the previous natives segfaulted. Human client joining and menus were not part of this evidence.
+
 ## v0.1.4 per-instance plugin sets and CSS root
 
 Runtime-only release on the v0.1.3 plugin binaries. Tag CI runs the runtime tests (including exclusion, overlay, Workshop cache, private CSS `api/` and the one-time upgrade adoption), the map-owner regression, `runtime/css_root_harness` (a stand-in `CounterStrikeSharp.API` loaded through the hostfxr calls CSS makes: a linked `api/` resolves into the base, the materialized instance resolves inside itself), Compose validation, the image build and the Docker smoke with one server on its own plugin set. These checks do not start CS2. Engine acceptance of a reduced-plugin instance is recorded separately after deployment.
